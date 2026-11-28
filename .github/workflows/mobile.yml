@@ -57,7 +57,7 @@ jobs:
     if: github.repository == 'team-edo/eolssu' && github.ref == 'refs/heads/develop'
     environment: ${{ inputs.mode }}
     runs-on: ${{ startsWith(inputs.mode, 'ios') && 'macos-26' || 'ubuntu-24.04' }}
-    timeout-minutes: 60
+    timeout-minutes: ${{ startsWith(inputs.mode, 'ios') && 120 || 60 }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
