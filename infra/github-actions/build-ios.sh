@@ -72,6 +72,24 @@ PY
   *) echo 'Unknown iOS build mode' >&2; exit 1 ;;
 esac
 
+# The hosted macOS runner has 3 cores and 7 GB. The project defaults (Gradle 4 GB plus a separate
+# 3 GB Kotlin daemon) fill it, so the build swaps and the Release framework link ran past 60 minutes.
+# CI only: one Gradle JVM with the Kotlin compiler in process and fewer parallel workers.
+mkdir -p "$HOME/.gradle"
+cat > "$HOME/.gradle/gradle.properties" <<'PROPS'
+org.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC -Dfile.encoding=UTF-8
+kotlin.compiler.execution.strategy=in-process
+org.gradle.workers.max=2
+PROPS
+# Print memory and swap every 5 minutes so a slow build shows whether it is swapping.
+(while sleep 300; do
+  echo "[memory $(date -u +%H:%M)] $(memory_pressure | tail -1) | swap $(sysctl -n vm.swapusage)"
+done) &
+monitor=$!
+trap 'rm -f "$key_file"; kill "$monitor" 2>/dev/null || true' EXIT
+# Build the Release framework first with live Gradle output; Xcode's embedAndSign step then finds it up to date.
+(cd frontend && ./gradlew --console=plain :shared:linkReleaseFrameworkIosArm64)
+
 xcodebuild -project frontend/iosApp/iosApp.xcodeproj -scheme iosApp -configuration Release \
   -destination 'generic/platform=iOS' -derivedDataPath "$work/DerivedData" -archivePath "$archive" \
   -allowProvisioningUpdates "${auth[@]}" "TEAM_ID=$IOS_TEAM_ID" "PRODUCT_BUNDLE_IDENTIFIER=$bundle" \
