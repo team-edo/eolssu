@@ -82,6 +82,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: ${{ startsWith(inputs.mode, 'ios') && 'gradle' || '' }}
       - name: Install Android SDK platform
         if: startsWith(inputs.mode, 'android')
         run: bash "$CI_TOOLS/android-sdk.sh"
