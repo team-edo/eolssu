@@ -1,0 +1,14 @@
+<resources>
+    <!-- 마이페이지 '오픈소스 라이선스'. 목록은 빌드 때 만든 files/aboutlibraries.json에서 읽는다(feature/profile/OpenSourceLicenses.kt). -->
+    <string name="my_licenses">오픈소스 라이선스</string>
+    <string name="licenses_title">오픈소스 라이선스</string>
+    <string name="licenses_intro">얼쑤는 아래 오픈소스 소프트웨어를 사용해요. 각 라이브러리의 라이선스와 전문을 확인할 수 있어요.</string>
+    <string name="licenses_loading">목록을 불러오고 있어요.</string>
+    <string name="licenses_failed">목록을 불러오지 못했어요. 앱을 다시 열어 주세요.</string>
+    <string name="licenses_count">라이브러리 %1$d개</string>
+    <string name="licenses_section_texts">라이선스 전문과 이용 조건</string>
+    <string name="licenses_full_text_show">전문 보기</string>
+    <string name="licenses_full_text_hide">접기</string>
+    <string name="licenses_open_terms">원문 보기</string>
+    <string name="licenses_link_failed">링크를 열지 못했어요. 다시 시도해 주세요.</string>
+</resources>
