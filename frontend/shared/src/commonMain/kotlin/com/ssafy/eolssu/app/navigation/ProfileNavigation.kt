@@ -14,6 +14,7 @@ import com.ssafy.eolssu.feature.profile.LegalDocumentRoute
 import com.ssafy.eolssu.feature.profile.MyPageRoute
 import com.ssafy.eolssu.feature.profile.MyPageTarget
 import com.ssafy.eolssu.feature.profile.NicknameEditRoute
+import com.ssafy.eolssu.feature.profile.OpenSourceLicensesRoute
 import com.ssafy.eolssu.feature.profile.PasswordChangeRoute
 import com.ssafy.eolssu.feature.profile.ProfileImageRoute
 import com.ssafy.eolssu.feature.profile.SocialLinkRoute
@@ -27,6 +28,7 @@ object ProfileDestination {
     const val PASSWORD = "my/password"
     const val WITHDRAW = "my/withdraw"
     const val SOURCES = "my/sources"
+    const val LICENSES = "my/licenses"
     const val INQUIRY = "my/inquiry"
     const val LINK = "my/link/{provider}"
     const val LEGAL = "my/legal/{document}"
@@ -57,6 +59,7 @@ fun NavGraphBuilder.profileGraph(navController: NavController, onLogOutStarted: 
                         MyPageTarget.Password -> ProfileDestination.PASSWORD
                         MyPageTarget.Withdraw -> ProfileDestination.WITHDRAW
                         MyPageTarget.Sources -> ProfileDestination.SOURCES
+                        MyPageTarget.Licenses -> ProfileDestination.LICENSES
                         MyPageTarget.Records -> EolssuDestination.records()
                         MyPageTarget.Inquiry -> ProfileDestination.INQUIRY
                     },
@@ -98,6 +101,9 @@ fun NavGraphBuilder.profileGraph(navController: NavController, onLogOutStarted: 
     }
     composable(ProfileDestination.SOURCES) { entry ->
         DataSourcesRoute(onBack = { navController.popBackStackFrom(entry) })
+    }
+    composable(ProfileDestination.LICENSES) { entry ->
+        OpenSourceLicensesRoute(onBack = { navController.popBackStackFrom(entry) })
     }
     composable(
         ProfileDestination.LEGAL,

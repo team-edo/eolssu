@@ -7,6 +7,17 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.aboutLibraries)
+}
+
+// 마이페이지 '오픈소스 라이선스' 목록. 빌드 때 자동으로 만들지 않으므로 의존성을 바꾸면
+// `./gradlew :shared:exportLibraryDefinitions`로 다시 만들어 함께 커밋한다(런타임 라이브러리는 더하지 않는다).
+aboutLibraries {
+    export {
+        outputFile = file("src/commonMain/composeResources/files/aboutlibraries.json")
+        excludeFields.addAll("developers", "funding", "description")
+        prettyPrint = true
+    }
 }
 
 kotlin {
