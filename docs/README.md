@@ -296,7 +296,7 @@
 | 내용 | 위치 |
 | --- | --- |
 | 제품 범위·기술 현황 | [루트 README](../README.md) |
-| 공통 작업 지침·Jira/Git/커밋/MR 규칙 | [루트 AGENTS.md](../AGENTS.md) |
+| 공통 작업 지침·Git/커밋/MR 규칙 | [루트 AGENTS.md](../AGENTS.md) |
 | 파트별 작업 지침 | [Frontend](../frontend/AGENTS.md) · [Backend](../backend/AGENTS.md) · [Data](../data/AGENTS.md) · [AI](../ai/AGENTS.md) · [Infra](../infra/AGENTS.md) |
 | 프론트엔드 구조·협업 규칙 | [frontend/docs/architecture.md](../frontend/docs/architecture.md) · [frontend/docs/collaboration.md](../frontend/docs/collaboration.md) |
 | 문서 작성 지침 | [docs/AGENTS.md](AGENTS.md) |
@@ -308,13 +308,13 @@
 | Jenkins 컨테이너·호스트 에이전트·복구 | [Jenkins 컨트롤러 운영 문서](../infra/jenkins/controller/README.md) |
 | Jenkins 실패 Mattermost 알림·짧은 로그·복구 | [운영 문서](../infra/jenkins/notifications/README.md) · [스펙](specs/jenkins-failure-notifications.md) · [진단 근거](knowledge/infra/jenkins-failure-notifications.md) · [509 실행 기록](plans/S15P31E102-509.md) |
 | edo1 운영 MySQL 웹 조회 | [운영 문서](../infra/mysql-admin/README.md) · [스펙](specs/edo1-mysql-web-read.md) · [514 계획·검증](plans/S15P31E102-514.md) |
-| Jira MCP 연결·사용 방법 | [Jira MCP 사용 안내](knowledge/tooling/jira-mcp.md) |
+| Jira MCP 연결·사용 방법(2026-12-07부터 사용 안 함) | [Jira MCP 사용 안내](knowledge/tooling/jira-mcp.md) |
 | 도메인 지식·기술 조사·실험 | `docs/knowledge/<영역>/<주제>.md` |
 | 용어집 | `docs/knowledge/domain/glossary.md` |
 | 팀의 설계·기술 결정(ADR·기각 포함) | `docs/decisions/<주제>.md` |
 | 확정된 공통 데이터·API 계약 | `docs/contracts/<주제>.md` |
 | 기능 스펙 | `docs/specs/<주제>.md` |
-| Task별 작업 계획·진행·결정 기록 | `docs/plans/<Jira Key>.md` |
+| 작업별 계획·진행·결정 기록 | `docs/plans/<작업-제목>.md` (2026-12-07 이전은 `<Jira Key>.md`) |
 | 설치·실행·검증 명령과 필수 검사 기준 | 각 구현 폴더의 `README.md` |
 
 영역 이름은 `frontend`, `backend`, `data`, `ai`, `infra`를 사용합니다. 국악 개념처럼 여러 파트가 공유하는 지식은 `domain`, 개발 도구는 `tooling`에 둡니다. 아직 없는 폴더는 첫 문서를 작성할 때 만듭니다.
@@ -423,7 +423,7 @@
 
 - [정간보 기호 사전 연결 계약](specs/notation-symbol-catalog.md) · [자료 대조와 검증 기록](knowledge/backend/notation-symbol-catalog.md)
 
-- [Jira MCP 사용·검증 기록](knowledge/tooling/jira-mcp.md)
+- [Jira MCP 사용·검증 기록](knowledge/tooling/jira-mcp.md) (2026-12-07부터 사용 안 함)
 - [Notion API 명세 행 생성의 제목 필드](knowledge/tooling/notion-mcp.md)
 - [Notion 테스트 시나리오 작성 프롬프트](knowledge/tooling/notion-test-scenario-prompt.md)
 - [서버 인프라 구성의 근거와 제약](knowledge/infra/server-configuration.md)
@@ -608,7 +608,7 @@
 COCO 스킬이 만드는 문서도 위 위치를 따릅니다.
 
 - 스펙은 `docs/specs`에 둡니다. 확정된 공통 계약은 `docs/contracts`에 두고 스펙에서 링크합니다.
-- 작업 계획이 필요하면 Task마다 `docs/plans/<Jira Key>.md` 하나에 작업 목록·진행 상태·결정 로그를 함께 둡니다. 로컬 티켓 파일이나 별도 로그 파일은 만들지 않습니다.
+- 작업 계획이 필요하면 작업마다 `docs/plans/<작업-제목>.md` 하나에 작업 목록·진행 상태·결정 로그를 함께 둡니다. 로컬 티켓 파일이나 별도 로그 파일은 만들지 않습니다.
 - ADR은 `docs/decisions`의 결정 문서 형식을 따르고 상태를 반드시 적습니다. 기각한 대안은 관련 결정 문서에 이유와 함께 남기고, 독립적으로 기각한 결정은 상태를 `기각`으로 둡니다.
 - 품질 기준·필수 검사는 각 구현 폴더의 `README.md`에 두고 `CONSTRAINTS.md` 같은 별도 정책 파일을 만들지 않습니다.
 - `coco-askme` 요약, `coco-learn` 학습 노트 같은 개인 학습 기록은 루트 `TIL/`에 둡니다.
@@ -634,7 +634,7 @@ COCO 스킬이 만드는 문서도 위 위치를 따릅니다.
 
 결정 문서는 상태(`제안`·`확정`·`대체됨`·`기각`), 선택, 근거, 영향 범위를 남깁니다. `확정`에는 누가 언제 합의했는지 확인할 수 있는 근거를 붙입니다. 검토만 끝난 문서를 팀의 확정 사항으로 표시하지 않습니다. 사소한 구현 선택마다 별도 결정 문서를 만들 필요는 없습니다.
 
-기존 업무에 필요한 조사·문서는 같은 Task에 포함합니다. 독립적인 조사·문서 업무는 [루트 지침의 Jira 연결 절차](../AGENTS.md)를 따릅니다. 기록을 남기는 데 코드 변경이나 Jira 댓글은 필수 조건이 아닙니다. 커밋·MR·Notion 게시 등 팀에 전달하는 작업은 현재 요청 범위에 따라 진행합니다.
+기존 업무에 필요한 조사·문서는 같은 브랜치에 포함합니다. 독립적인 조사·문서 업무는 [루트 지침의 작업 시작](../AGENTS.md)을 따릅니다. 기록을 남기는 데 코드 변경은 필수 조건이 아닙니다. 커밋·MR·Notion 게시 등 팀에 전달하는 작업은 현재 요청 범위에 따라 진행합니다.
 
 - [S15P31E102-262 Jenkins 단계와 배포 순서](plans/S15P31E102-262.md) · [스펙](specs/jenkins-deploy-order.md)
 

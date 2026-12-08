@@ -1,5 +1,7 @@
 # Jira MCP 사용 안내
 
+> 프로젝트 기간이 끝나 2026-12-07부터 Jira를 사용하지 않는다([루트 AGENTS.md](../../../AGENTS.md)의 `작업 시작`). 아래는 지난 기록이다.
+
 - 작업: `S15P31E102-47`
 - Jira 작업 규칙의 기준: [AGENTS.md](../../../AGENTS.md)의 `작업 시작과 Jira 연결`, `Jira·Git·MR`.
 
